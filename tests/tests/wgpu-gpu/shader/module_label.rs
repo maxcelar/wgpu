@@ -4,7 +4,7 @@
 //! compile at all.
 
 use wgpu::{DownlevelFlags, Limits};
-use wgpu_test::{apply, gpu_test, GpuTestConfiguration, TestParameters, TestingContext};
+use wgpu_test::{gpu_test, GpuTestConfiguration, TestParameters, TestingContext};
 
 pub fn all_tests(vec: &mut Vec<wgpu_test::GpuTestInitializer>) {
     vec.push(SHADER_MODULE_LABEL_PUNCTUATION);
@@ -17,7 +17,7 @@ const SHADER: &str = r#"
 
 /// Labels containing punctuation that a shader compiler might read as path
 /// syntax must not affect compilation.
-#[apply(gpu_test!)]
+#[gpu_test]
 static SHADER_MODULE_LABEL_PUNCTUATION: GpuTestConfiguration = GpuTestConfiguration::new()
     .parameters(
         TestParameters::default()
