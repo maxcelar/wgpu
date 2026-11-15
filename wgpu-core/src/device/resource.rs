@@ -3907,6 +3907,42 @@ impl Device {
             .validate(&self.limits, self.instance_flags)
             .map_err(Error::TooManyBindings)?;
 
+        // wgpu-hal's GL backend gives every sampled texture, and every sampler, of a pipeline
+        // layout its own unit from one counter that runs across all stages and groups
+        // (`gles::Device::create_pipeline_layout`), into arrays sized by the per-stage limits.
+        // The per-stage check above therefore admits a layout whose stages each fit but whose
+        // total does not (9 vertex + 9 fragment textures against 16), which then indexes past
+        // the array when a bind group is set. Refuse it here instead.
+        if self.backend() == wgt::Backend::Gl {
+            let (mut textures, mut samplers) = (0u32, 0u32);
+            for bgl in desc.bind_group_layouts.iter().flatten() {
+                for entry in bgl.entries.values() {
+                    let n = entry.count.map_or(1, |c| c.get());
+                    match entry.ty {
+                        wgt::BindingType::Texture { .. } => textures += n,
+                        wgt::BindingType::Sampler(_) => samplers += n,
+                        _ => {}
+                    }
+                }
+            }
+            for (kind, count, limit) in [
+                (
+                    binding_model::BindingTypeMaxCountErrorKind::SampledTextures,
+                    textures,
+                    self.limits.max_sampled_textures_per_shader_stage,
+                ),
+                (
+                    binding_model::BindingTypeMaxCountErrorKind::Samplers,
+                    samplers,
+                    self.limits.max_samplers_per_shader_stage,
+                ),
+            ] {
+                if count > limit {
+                    return Err(Error::TooManyGlUnits { kind, count, limit });
+                }
+            }
+        }
+
         let buffers_and_acceleration_structures_in_vertex_stage =
             count_validator.buffers_and_acceleration_structures_in_vertex_stage();
 

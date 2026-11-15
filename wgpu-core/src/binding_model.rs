@@ -926,6 +926,16 @@ pub enum CreatePipelineLayoutError {
     TooManyBindings(BindingTypeMaxCountError),
     #[error("Bind group layout count {actual} exceeds device bind group limit {max}")]
     TooManyGroups { actual: usize, max: usize },
+    #[error(
+        "Too many {kind:?} bindings for the GL backend's units: the GL backend gives every such binding \
+         in a pipeline layout its own unit, across all stages and groups, and this layout declares {count} \
+         against a limit of {limit}. Each stage is within its own limit; their total is not"
+    )]
+    TooManyGlUnits {
+        kind: BindingTypeMaxCountErrorKind,
+        count: u32,
+        limit: u32,
+    },
     #[error(transparent)]
     InvalidResource(#[from] InvalidResourceError),
     #[error("Bind group layout at index {index} has an exclusive pipeline: {pipeline}")]
@@ -942,6 +952,7 @@ impl WebGpuError for CreatePipelineLayoutError {
             Self::MisalignedImmediateSize { .. }
             | Self::ImmediateRangeTooLarge { .. }
             | Self::TooManyGroups { .. }
+            | Self::TooManyGlUnits { .. }
             | Self::BglHasExclusivePipeline { .. } => ErrorType::Validation,
         }
     }
