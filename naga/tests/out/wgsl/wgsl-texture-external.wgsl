@@ -9,7 +9,7 @@ fn test(t: texture_external) -> vec4<f32> {
     var c: vec4<f32>;
     var d: vec2<u32>;
 
-    let _e4 = textureSampleBaseClampToEdge(t, samp, vec2(0f));
+    let _e4 = textureSampleBaseClampToEdge(t, samp, vec2(0.0f));
     a = _e4;
     let _e8 = textureLoad(t, vec2(0i));
     b = _e8;

@@ -28,18 +28,18 @@ var<private> gl_Position: vec4<f32>;
 fn main_1() {
     let _e10 = global_1.Model;
     let _e11 = Vertex_Normal_1;
-    v_Normal = (_e10 * vec4<f32>(_e11.x, _e11.y, _e11.z, 1f)).xyz;
+    v_Normal = (_e10 * vec4<f32>(_e11.x, _e11.y, _e11.z, 1.0f)).xyz;
     let _e19 = global_1.Model;
     let _e27 = Vertex_Normal_1;
     v_Normal = (mat3x3<f32>(_e19[0].xyz, _e19[1].xyz, _e19[2].xyz) * _e27);
     let _e29 = global_1.Model;
     let _e30 = Vertex_Position_1;
-    v_Position = (_e29 * vec4<f32>(_e30.x, _e30.y, _e30.z, 1f)).xyz;
+    v_Position = (_e29 * vec4<f32>(_e30.x, _e30.y, _e30.z, 1.0f)).xyz;
     let _e38 = Vertex_Uv_1;
     v_Uv = _e38;
     let _e40 = global.ViewProj;
     let _e41 = v_Position;
-    gl_Position = (_e40 * vec4<f32>(_e41.x, _e41.y, _e41.z, 1f));
+    gl_Position = (_e40 * vec4<f32>(_e41.x, _e41.y, _e41.z, 1.0f));
     return;
 }
 

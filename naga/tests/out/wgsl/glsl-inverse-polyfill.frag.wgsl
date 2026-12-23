@@ -1,11 +1,11 @@
 fn main_1() {
-    var a4_: vec4<f32> = vec4(1f);
-    var b4_: vec4<f32> = vec4(2f);
+    var a4_: vec4<f32> = vec4(1.0f);
+    var b4_: vec4<f32> = vec4(2.0f);
     var m4_: mat4x4<f32>;
-    var a3_: vec3<f32> = vec3(1f);
-    var b3_: vec3<f32> = vec3(2f);
+    var a3_: vec3<f32> = vec3(1.0f);
+    var b3_: vec3<f32> = vec3(2.0f);
     var m3_: mat3x3<f32>;
-    var m2_: mat2x2<f32> = mat2x2<f32>(vec2<f32>(1f, 2f), vec2<f32>(3f, 4f));
+    var m2_: mat2x2<f32> = mat2x2<f32>(vec2<f32>(1.0f, 2.0f), vec2<f32>(3.0f, 4.0f));
     var m4_inverse: mat4x4<f32>;
     var m3_inverse: mat3x3<f32>;
     var m2_inverse: mat2x2<f32>;

@@ -4,7 +4,7 @@ fn main_1() {
     var vec_target: vec2<u32>;
     var vec: vec2<u32> = vec2(1u);
     var mat_target: mat4x3<f32>;
-    var mat: mat4x3<f32> = mat4x3<f32>(vec3<f32>(1f, 0f, 0f), vec3<f32>(0f, 1f, 0f), vec3<f32>(0f, 0f, 1f), vec3<f32>(0f, 0f, 0f));
+    var mat: mat4x3<f32> = mat4x3<f32>(vec3<f32>(1.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 1.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 1.0f), vec3<f32>(0.0f, 0.0f, 0.0f));
 
     let _e3 = scalar;
     scalar = (_e3 + 1i);
@@ -21,11 +21,11 @@ fn main_1() {
     vec = _e20;
     vec_target = _e20;
     let _e30 = mat;
-    let _e32 = vec3(1f);
+    let _e32 = vec3(1.0f);
     mat = (_e30 + mat4x3<f32>(_e32, _e32, _e32, _e32));
     mat_target = _e30;
     let _e35 = mat;
-    let _e37 = vec3(1f);
+    let _e37 = vec3(1.0f);
     let _e39 = (_e35 - mat4x3<f32>(_e37, _e37, _e37, _e37));
     mat = _e39;
     mat_target = _e39;

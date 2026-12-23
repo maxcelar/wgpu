@@ -1,4 +1,4 @@
-const array_: array<f32, 2> = array<f32, 2>(1f, 2f);
+const array_: array<f32, 2> = array<f32, 2>(1.0f, 2.0f);
 
 fn main_1() {
     var local: array<f32, 2> = array_;

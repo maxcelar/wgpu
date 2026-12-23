@@ -5,13 +5,13 @@ struct gl_PerVertex {
     gl_CullDistance: array<f32, 1>,
 }
 
-var<private> unnamed: gl_PerVertex = gl_PerVertex(vec4<f32>(0f, 0f, 0f, 1f), 1f, array<f32, 1>(), array<f32, 1>());
+var<private> unnamed: gl_PerVertex = gl_PerVertex(vec4<f32>(0.0f, 0.0f, 0.0f, 1.0f), 1.0f, array<f32, 1>(), array<f32, 1>());
 var<private> gl_VertexIndex_1: i32;
 
 fn builtin_usage_u0028_() {
     let _e9 = gl_VertexIndex_1;
     let _e12 = gl_VertexIndex_1;
-    unnamed.gl_Position = vec4<f32>(select(1f, -4f, (_e9 == 0i)), select(-1f, 4f, (_e12 == 2i)), 0f, 1f);
+    unnamed.gl_Position = vec4<f32>(select(1.0f, -4.0f, (_e9 == 0i)), select(-1.0f, 4.0f, (_e12 == 2i)), 0.0f, 1.0f);
     return;
 }
 

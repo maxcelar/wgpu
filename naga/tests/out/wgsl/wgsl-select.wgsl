@@ -5,6 +5,6 @@ fn main() {
 
     let _e12 = x0_.x;
     let _e14 = x0_.y;
-    i1_ = select(vec2<f32>(1f, 0f), vec2<f32>(0f, 1f), (_e12 < _e14));
+    i1_ = select(vec2<f32>(1.0f, 0.0f), vec2<f32>(0.0f, 1.0f), (_e12 < _e14));
     return;
 }

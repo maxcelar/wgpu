@@ -9,8 +9,8 @@ var<private> output0_: vec4<f32>;
 var<private> output1_: vec4<f32>;
 
 fn main_1() {
-    output0_ = vec4<f32>(1f, 0f, 1f, 0f);
-    output1_ = vec4<f32>(0f, 1f, 0f, 1f);
+    output0_ = vec4<f32>(1.0f, 0.0f, 1.0f, 0.0f);
+    output1_ = vec4<f32>(0.0f, 1.0f, 0.0f, 1.0f);
     return;
 }
 

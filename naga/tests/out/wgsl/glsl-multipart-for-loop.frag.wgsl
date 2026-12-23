@@ -1,12 +1,12 @@
 fn main_1() {
-    var a: f32 = 1f;
+    var a: f32 = 1.0f;
     var b: f32 = 0.25f;
     var c: f32 = 1.5f;
     var i: i32 = 20i;
 
     i = 0i;
     let _e9 = c;
-    c = (_e9 - 1f);
+    c = (_e9 - 1.0f);
     loop {
         let _e12 = i;
         if !((_e12 < 25i)) {

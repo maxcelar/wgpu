@@ -34,11 +34,11 @@ fn main_1() {
     v_Uv = _e9;
     let _e10 = Vertex_Position_1;
     let _e11 = global_2.size;
-    position = (_e10 * vec3<f32>(_e11.x, _e11.y, 1f));
+    position = (_e10 * vec3<f32>(_e11.x, _e11.y, 1.0f));
     let _e19 = global.ViewProj;
     let _e20 = global_1.Model;
     let _e22 = position;
-    gl_Position = ((_e19 * _e20) * vec4<f32>(_e22.x, _e22.y, _e22.z, 1f));
+    gl_Position = ((_e19 * _e20) * vec4<f32>(_e22.x, _e22.y, _e22.z, 1.0f));
     return;
 }
 

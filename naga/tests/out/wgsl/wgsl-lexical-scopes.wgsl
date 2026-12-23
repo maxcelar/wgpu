@@ -69,7 +69,7 @@ fn main() {
     blockLexicalScope(false);
     ifLexicalScope(true);
     loopLexicalScope(false);
-    forLexicalScope(1f);
+    forLexicalScope(1.0f);
     whileLexicalScope(1i);
     switchLexicalScope(1i);
     return;

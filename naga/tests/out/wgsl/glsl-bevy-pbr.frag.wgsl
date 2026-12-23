@@ -117,13 +117,13 @@ fn getDistanceAttenuation(distanceSquare: f32, inverseRangeSquared: f32) -> f32 
     factor = (_e4 * _e5);
     let _e9 = factor;
     let _e10 = factor;
-    smoothFactor = clamp((1f - (_e9 * _e10)), 0f, 1f);
+    smoothFactor = clamp((1.0f - (_e9 * _e10)), 0.0f, 1.0f);
     let _e17 = smoothFactor;
     let _e18 = smoothFactor;
     attenuation = (_e17 * _e18);
     let _e21 = attenuation;
     let _e24 = distanceSquare_1;
-    return ((_e21 * 1f) / max(_e24, 0.001f));
+    return ((_e21 * 1.0f) / max(_e24, 0.001f));
 }
 
 fn D_GGX(roughness: f32, NoH: f32, h: vec3<f32>) -> f32 {
@@ -138,7 +138,7 @@ fn D_GGX(roughness: f32, NoH: f32, h: vec3<f32>) -> f32 {
     NoH_1 = NoH;
     let _e5 = NoH_1;
     let _e6 = NoH_1;
-    oneMinusNoHSquared = (1f - (_e5 * _e6));
+    oneMinusNoHSquared = (1.0f - (_e5 * _e6));
     let _e10 = NoH_1;
     let _e11 = roughness_1;
     a = (_e10 * _e11);
@@ -198,7 +198,7 @@ fn F_Schlick(f0_: vec3<f32>, f90_: f32, VoH: f32) -> vec3<f32> {
     VoH_1 = VoH;
     let _e5 = f90_1;
     let _e9 = VoH_1;
-    let _e11 = pow5_((1f - _e9));
+    let _e11 = pow5_((1.0f - _e9));
     return (f0_ + ((vec3(_e5) - f0_) * _e11));
 }
 
@@ -214,7 +214,7 @@ fn F_Schlick_1(f0_1: f32, f90_2: f32, VoH_2: f32) -> f32 {
     let _e7 = f90_3;
     let _e8 = f0_2;
     let _e11 = VoH_3;
-    let _e13 = pow5_((1f - _e11));
+    let _e13 = pow5_((1.0f - _e11));
     return (_e6 + ((_e7 - _e8) * _e13));
 }
 
@@ -226,7 +226,7 @@ fn fresnel(f0_3: vec3<f32>, LoH: f32) -> vec3<f32> {
     f0_4 = f0_3;
     LoH_1 = LoH;
     let _e4 = f0_4;
-    f90_4 = clamp(dot(_e4, vec3(16.5f)), 0f, 1f);
+    f90_4 = clamp(dot(_e4, vec3(16.5f)), 0.0f, 1.0f);
     let _e12 = f0_4;
     let _e13 = f90_4;
     let _e14 = LoH_1;
@@ -289,14 +289,14 @@ fn Fd_Burley(roughness_6: f32, NoV_4: f32, NoL_4: f32, LoH_4: f32) -> f32 {
     let _e10 = roughness_7;
     let _e12 = LoH_5;
     let _e14 = LoH_5;
-    f90_5 = (0.5f + (((2f * _e10) * _e12) * _e14));
+    f90_5 = (0.5f + (((2.0f * _e10) * _e12) * _e14));
     let _e19 = f90_5;
     let _e20 = NoL_5;
-    let _e21 = F_Schlick_1(1f, _e19, _e20);
+    let _e21 = F_Schlick_1(1.0f, _e19, _e20);
     lightScatter = _e21;
     let _e24 = f90_5;
     let _e25 = NoV_5;
-    let _e26 = F_Schlick_1(1f, _e24, _e25);
+    let _e26 = F_Schlick_1(1.0f, _e24, _e25);
     viewScatter = _e26;
     let _e28 = lightScatter;
     let _e29 = viewScatter;
@@ -307,8 +307,8 @@ fn EnvBRDFApprox(f0_7: vec3<f32>, perceptual_roughness: f32, NoV_6: f32) -> vec3
     var f0_8: vec3<f32>;
     var perceptual_roughness_1: f32;
     var NoV_7: f32;
-    var c0_: vec4<f32> = vec4<f32>(-1f, -0.0275f, -0.572f, 0.022f);
-    var c1_: vec4<f32> = vec4<f32>(1f, 0.0425f, 1.04f, -0.04f);
+    var c0_: vec4<f32> = vec4<f32>(-1.0f, -0.0275f, -0.572f, 0.022f);
+    var c1_: vec4<f32> = vec4<f32>(1.0f, 0.0425f, 1.04f, -0.04f);
     var r: vec4<f32>;
     var a004_: f32;
     var AB: vec2<f32>;
@@ -341,7 +341,7 @@ fn perceptualRoughnessToRoughness(perceptualRoughness: f32) -> f32 {
 
     perceptualRoughness_1 = perceptualRoughness;
     let _e2 = perceptualRoughness_1;
-    clampedPerceptualRoughness = clamp(_e2, 0.089f, 1f);
+    clampedPerceptualRoughness = clamp(_e2, 0.089f, 1.0f);
     let _e7 = clampedPerceptualRoughness;
     let _e8 = clampedPerceptualRoughness;
     return (_e7 * _e8);
@@ -382,7 +382,7 @@ fn reinhard_luminance(color: vec3<f32>) -> vec3<f32> {
     l_old = _e3;
     let _e5 = l_old;
     let _e7 = l_old;
-    l_new = (_e5 / (1f + _e7));
+    l_new = (_e5 / (1.0f + _e7));
     let _e11 = color_1;
     let _e12 = l_new;
     let _e13 = change_luminance(_e11, _e12);
@@ -448,7 +448,7 @@ fn point_light(light: PointLight, roughness_8: f32, NdotV: f32, N: vec3<f32>, V_
     let _e50 = radius;
     let _e51 = centerToRay;
     let _e52 = centerToRay;
-    closestPoint = (_e48 + (_e49 * clamp((_e50 * inverseSqrt(dot(_e51, _e52))), 0f, 1f)));
+    closestPoint = (_e48 + (_e49 * clamp((_e50 * inverseSqrt(dot(_e51, _e52))), 0.0f, 1.0f)));
     let _e62 = closestPoint;
     let _e63 = closestPoint;
     LspecLengthInverse = inverseSqrt(dot(_e62, _e63));
@@ -456,7 +456,7 @@ fn point_light(light: PointLight, roughness_8: f32, NdotV: f32, N: vec3<f32>, V_
     let _e68 = a_1;
     let _e69 = radius;
     let _e72 = LspecLengthInverse;
-    normalizationFactor = (_e67 / clamp((_e68 + ((_e69 * 0.5f) * _e72)), 0f, 1f));
+    normalizationFactor = (_e67 / clamp((_e68 + ((_e69 * 0.5f) * _e72)), 0.0f, 1.0f));
     let _e80 = normalizationFactor;
     let _e81 = normalizationFactor;
     specularIntensity_2 = (_e80 * _e81);
@@ -468,13 +468,13 @@ fn point_light(light: PointLight, roughness_8: f32, NdotV: f32, N: vec3<f32>, V_
     H = normalize((_e88 + _e89));
     let _e93 = N_1;
     let _e94 = L;
-    NoL_6 = clamp(dot(_e93, _e94), 0f, 1f);
+    NoL_6 = clamp(dot(_e93, _e94), 0.0f, 1.0f);
     let _e100 = N_1;
     let _e101 = H;
-    NoH_4 = clamp(dot(_e100, _e101), 0f, 1f);
+    NoH_4 = clamp(dot(_e100, _e101), 0.0f, 1.0f);
     let _e107 = L;
     let _e108 = H;
-    LoH_6 = clamp(dot(_e107, _e108), 0f, 1f);
+    LoH_6 = clamp(dot(_e107, _e108), 0.0f, 1.0f);
     let _e114 = F0_1;
     let _e115 = roughness_9;
     let _e116 = H;
@@ -492,13 +492,13 @@ fn point_light(light: PointLight, roughness_8: f32, NdotV: f32, N: vec3<f32>, V_
     H = normalize((_e126 + _e127));
     let _e130 = N_1;
     let _e131 = L;
-    NoL_6 = clamp(dot(_e130, _e131), 0f, 1f);
+    NoL_6 = clamp(dot(_e130, _e131), 0.0f, 1.0f);
     let _e136 = N_1;
     let _e137 = H;
-    NoH_4 = clamp(dot(_e136, _e137), 0f, 1f);
+    NoH_4 = clamp(dot(_e136, _e137), 0.0f, 1.0f);
     let _e142 = L;
     let _e143 = H;
-    LoH_6 = clamp(dot(_e142, _e143), 0f, 1f);
+    LoH_6 = clamp(dot(_e142, _e143), 0.0f, 1.0f);
     let _e148 = diffuseColor_1;
     let _e149 = roughness_9;
     let _e150 = NdotV_1;
@@ -529,7 +529,7 @@ fn dir_light(light_2: DirectionalLight, roughness_10: f32, NdotV_2: f32, normal:
     var NoH_5: f32;
     var LoH_7: f32;
     var diffuse_1: vec3<f32>;
-    var specularIntensity_3: f32 = 1f;
+    var specularIntensity_3: f32 = 1.0f;
     var specular_2: vec3<f32>;
 
     light_3 = light_2;
@@ -547,13 +547,13 @@ fn dir_light(light_2: DirectionalLight, roughness_10: f32, NdotV_2: f32, normal:
     half_vector = normalize((_e20 + _e21));
     let _e25 = normal_1;
     let _e26 = incident_light;
-    NoL_7 = clamp(dot(_e25, _e26), 0f, 1f);
+    NoL_7 = clamp(dot(_e25, _e26), 0.0f, 1.0f);
     let _e32 = normal_1;
     let _e33 = half_vector;
-    NoH_5 = clamp(dot(_e32, _e33), 0f, 1f);
+    NoH_5 = clamp(dot(_e32, _e33), 0.0f, 1.0f);
     let _e39 = incident_light;
     let _e40 = half_vector;
-    LoH_7 = clamp(dot(_e39, _e40), 0f, 1f);
+    LoH_7 = clamp(dot(_e39, _e40), 0.0f, 1.0f);
     let _e46 = diffuseColor_3;
     let _e47 = roughness_11;
     let _e48 = NdotV_3;
@@ -598,7 +598,7 @@ fn main_1() {
     var F0_4: vec3<f32>;
     var diffuseColor_4: vec3<f32>;
     var R_4: vec3<f32>;
-    var light_accum: vec3<f32> = vec3(0f);
+    var light_accum: vec3<f32> = vec3(0.0f);
     var i: i32 = 0i;
     var i_1: i32 = 0i;
     var diffuse_ambient: vec3<f32>;
@@ -667,7 +667,7 @@ fn main_1() {
     let _e109 = TBN;
     let _e110 = v_Uv_1;
     let _e111 = textureSample(StandardMaterial_normal_map, StandardMaterial_normal_map_sampler, _e110);
-    N_2 = (_e109 * normalize(((_e111.xyz * 2f) - vec3(1f))));
+    N_2 = (_e109 * normalize(((_e111.xyz * 2.0f) - vec3(1.0f))));
     let _e120 = v_Uv_1;
     let _e121 = textureSample(StandardMaterial_occlusion_texture, StandardMaterial_occlusion_texture_sampler, _e120);
     occlusion = _e121.x;
@@ -691,10 +691,10 @@ fn main_1() {
     let _e157 = metallic;
     let _e161 = output_color;
     let _e163 = metallic;
-    F0_4 = (vec3((((0.16f * _e152) * _e154) * (1f - _e157))) + (_e161.xyz * vec3(_e163)));
+    F0_4 = (vec3((((0.16f * _e152) * _e154) * (1.0f - _e157))) + (_e161.xyz * vec3(_e163)));
     let _e168 = output_color;
     let _e171 = metallic;
-    diffuseColor_4 = (_e168.xyz * vec3((1f - _e171)));
+    diffuseColor_4 = (_e168.xyz * vec3((1.0f - _e171)));
     let _e176 = V_3;
     let _e178 = N_2;
     R_4 = reflect(-(_e176), _e178);
@@ -752,7 +752,7 @@ fn main_1() {
     }
     let _e238 = diffuseColor_4;
     let _e240 = NdotV_4;
-    let _e241 = EnvBRDFApprox(_e238, 1f, _e240);
+    let _e241 = EnvBRDFApprox(_e238, 1.0f, _e240);
     diffuse_ambient = _e241;
     let _e243 = F0_4;
     let _e244 = perceptual_roughness_2;

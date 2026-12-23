@@ -9,7 +9,7 @@ var<private> o_color: vec4<f32>;
 fn main_1() {
     let _e3 = tex_coord_1;
     let _e5 = index_1;
-    o_color = vec4<f32>(_e3.x, _e3.y, 0f, f32(_e5));
+    o_color = vec4<f32>(_e3.x, _e3.y, 0.0f, f32(_e5));
     return;
 }
 

@@ -17,18 +17,18 @@ struct FragmentInput {
 fn vert_main() -> FragmentInput {
     var out: FragmentInput;
 
-    out.position = vec4<f32>(2f, 4f, 5f, 6f);
+    out.position = vec4<f32>(2.0f, 4.0f, 5.0f, 6.0f);
     out._flat = 8u;
     out.flat_first = 9u;
     out.flat_either = 10u;
-    out._linear = 27f;
-    out.linear_centroid = vec2<f32>(64f, 125f);
-    out.linear_sample = vec3<f32>(216f, 343f, 512f);
-    out.linear_center = vec3<f32>(255f, 511f, 1024f);
-    out.perspective = vec4<f32>(729f, 1000f, 1331f, 1728f);
-    out.perspective_centroid = 2197f;
-    out.perspective_sample = 2744f;
-    out.perspective_center = 2812f;
+    out._linear = 27.0f;
+    out.linear_centroid = vec2<f32>(64.0f, 125.0f);
+    out.linear_sample = vec3<f32>(216.0f, 343.0f, 512.0f);
+    out.linear_center = vec3<f32>(255.0f, 511.0f, 1024.0f);
+    out.perspective = vec4<f32>(729.0f, 1000.0f, 1331.0f, 1728.0f);
+    out.perspective_centroid = 2197.0f;
+    out.perspective_sample = 2744.0f;
+    out.perspective_center = 2812.0f;
     let _e41 = out;
     return _e41;
 }

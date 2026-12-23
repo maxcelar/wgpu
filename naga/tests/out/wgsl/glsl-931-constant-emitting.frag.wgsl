@@ -1,7 +1,7 @@
 const constant: i32 = 10i;
 
 fn function_() -> f32 {
-    return 0f;
+    return 0.0f;
 }
 
 fn main_1() {

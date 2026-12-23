@@ -5,7 +5,7 @@ var<private> global_1: vec4<f32>;
 
 fn function_() {
     let _e3 = global;
-    global_1 = vec4<f32>(_e3[0], _e3[1], _e3[2], 1f);
+    global_1 = vec4<f32>(_e3[0], _e3[1], _e3[2], 1.0f);
     return;
 }
 

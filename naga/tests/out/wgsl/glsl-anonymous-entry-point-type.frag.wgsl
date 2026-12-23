@@ -5,7 +5,7 @@ struct FragmentOutput {
 var<private> o_Target: vec4<f32>;
 
 fn main_1() {
-    o_Target = vec4(0f);
+    o_Target = vec4(0.0f);
     return;
 }
 

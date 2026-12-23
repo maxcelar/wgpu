@@ -1384,7 +1384,10 @@ impl<W: Write> Writer<W> {
         match expressions[expr] {
             Expression::Literal(literal) => match literal {
                 crate::Literal::F16(value) => write!(self.out, "{value}h")?,
-                crate::Literal::F32(value) => write!(self.out, "{value}f")?,
+                // `Debug` switches to an exponent for very large and very small values, where `Display`
+                // writes every digit (`1e30` as 31 of them). WebKit parses a decimal literal without a
+                // point or an exponent as an integer first, and refuses one that does not fit an `i64`.
+                crate::Literal::F32(value) => write!(self.out, "{value:?}f")?,
                 crate::Literal::U16(value) => write!(self.out, "u16({value})")?,
                 crate::Literal::I16(value) => write!(self.out, "i16({value})")?,
                 crate::Literal::U32(value) => write!(self.out, "{value}u")?,
@@ -2182,5 +2185,41 @@ fn map_binding_to_attribute(binding: &crate::Binding) -> Vec<Attribute> {
             }
             attrs
         }
+    }
+}
+
+#[cfg(all(test, feature = "wgsl-in"))]
+#[test]
+fn f32_literals_are_never_long_integers() {
+    use alloc::format;
+
+    for value in [
+        1.0e30_f32,
+        -1.0e30,
+        f32::MAX,
+        1.0e19,
+        1.0e-30,
+        0.1,
+        1.0,
+        16777216.0,
+    ] {
+        let source = format!("fn f() -> f32 {{ return {value:?}f; }}");
+        let module = crate::front::wgsl::parse_str(&source).unwrap();
+        let info = crate::valid::Validator::new(Default::default(), Default::default())
+            .validate(&module)
+            .unwrap();
+        let text = super::write_string(&module, &info, WriterFlags::empty()).unwrap();
+        let literal = text
+            .split("return ")
+            .nth(1)
+            .and_then(|rest| rest.split(';').next())
+            .unwrap();
+        let number = literal.strip_suffix('f').unwrap();
+        assert!(
+            number.contains(['.', 'e']) || number.parse::<i64>().is_ok(),
+            "{value:?} was written as {literal}"
+        );
+        assert_eq!(number.parse::<f32>().unwrap().to_bits(), value.to_bits());
+        crate::front::wgsl::parse_str(&text).unwrap();
     }
 }

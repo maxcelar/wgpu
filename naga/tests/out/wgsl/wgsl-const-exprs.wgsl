@@ -11,8 +11,8 @@ const TEST_CONSTANT_ADDITION: i32 = 8i;
 const TEST_CONSTANT_ALIAS_ADDITION: i32 = 8i;
 const PI: f32 = 3.141f;
 const phi_sun: f32 = 6.282f;
-const DIV: vec4<f32> = vec4<f32>(0.44444445f, 0f, 0f, 0f);
-const add_vec: vec2<f32> = vec2<f32>(4f, 5f);
+const DIV: vec4<f32> = vec4<f32>(0.44444445f, 0.0f, 0.0f, 0.0f);
+const add_vec: vec2<f32> = vec2<f32>(4.0f, 5.0f);
 const compare_vec: vec2<bool> = vec2<bool>(true, false);
 
 fn swizzle_of_compose() {
@@ -82,7 +82,7 @@ fn map_texture_kind(texture_kind: i32) -> u32 {
 }
 
 fn compose_of_splat() {
-    var x_1: vec4<f32> = vec4<f32>(2f, 1f, 1f, 1f);
+    var x_1: vec4<f32> = vec4<f32>(2.0f, 1.0f, 1.0f, 1.0f);
 
     return;
 }
@@ -127,7 +127,7 @@ fn packed_dot_product() {
 }
 
 fn abstract_access(i: u32) {
-    var a_1: f32 = 1f;
+    var a_1: f32 = 1.0f;
     var b_1: u32 = 1u;
     var c_1: i32;
     var d: i32;

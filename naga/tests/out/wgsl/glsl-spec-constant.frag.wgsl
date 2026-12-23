@@ -10,7 +10,7 @@ struct FragmentOutput {
 var<private> o_color: vec4<f32>;
 
 fn main_1() {
-    var result: f32 = 0f;
+    var result: f32 = 0.0f;
 
     if SPEC_CONST_BOOL {
         {
@@ -21,7 +21,7 @@ fn main_1() {
     let _e10 = result;
     result = (_e10 + (f32(SPEC_CONST_UINT) * SPEC_CONST_FLOAT));
     let _e14 = result;
-    o_color = vec4<f32>(_e14, 0f, 0f, 1f);
+    o_color = vec4<f32>(_e14, 0.0f, 0.0f, 1.0f);
     return;
 }
 

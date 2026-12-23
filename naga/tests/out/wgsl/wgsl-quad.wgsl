@@ -12,13 +12,13 @@ var u_sampler: sampler;
 
 @vertex 
 fn vert_main(@location(0) pos: vec2<f32>, @location(1) uv: vec2<f32>) -> VertexOutput {
-    return VertexOutput(uv, vec4<f32>((c_scale * pos), 0f, 1f));
+    return VertexOutput(uv, vec4<f32>((c_scale * pos), 0.0f, 1.0f));
 }
 
 @fragment 
 fn frag_main(@location(0) uv_1: vec2<f32>) -> @location(0) vec4<f32> {
     let color = textureSample(u_texture, u_sampler, uv_1);
-    if (color.w == 0f) {
+    if (color.w == 0.0f) {
         discard;
     }
     let premultiplied = (color.w * color);
@@ -27,5 +27,5 @@ fn frag_main(@location(0) uv_1: vec2<f32>) -> @location(0) vec4<f32> {
 
 @fragment 
 fn fs_extra() -> @location(0) vec4<f32> {
-    return vec4<f32>(0f, 0.5f, 0f, 0.5f);
+    return vec4<f32>(0.0f, 0.5f, 0.0f, 0.5f);
 }

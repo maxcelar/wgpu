@@ -1,5 +1,5 @@
-const v_f32_one: vec4<f32> = vec4<f32>(1f, 1f, 1f, 1f);
-const v_f32_zero: vec4<f32> = vec4<f32>(0f, 0f, 0f, 0f);
+const v_f32_one: vec4<f32> = vec4<f32>(1.0f, 1.0f, 1.0f, 1.0f);
+const v_f32_zero: vec4<f32> = vec4<f32>(0.0f, 0.0f, 0.0f, 0.0f);
 const v_f32_half: vec4<f32> = vec4<f32>(0.5f, 0.5f, 0.5f, 0.5f);
 const v_i32_one: vec4<i32> = vec4<i32>(1i, 1i, 1i, 1i);
 const b_false: bool = false;
@@ -12,7 +12,7 @@ const short_circuit_4_: bool = true;
 fn builtins() -> vec4<f32> {
     let s1_ = select(0i, 1i, true);
     let s2_ = select(v_f32_zero, v_f32_one, true);
-    let s3_ = vec4<f32>(1f, 1f, 1f, 1f);
+    let s3_ = vec4<f32>(1.0f, 1.0f, 1.0f, 1.0f);
     let m1_ = mix(v_f32_zero, v_f32_one, v_f32_half);
     let m2_ = mix(v_f32_zero, v_f32_one, 0.1f);
     let b1_ = bitcast<f32>(1i);
@@ -22,20 +22,20 @@ fn builtins() -> vec4<f32> {
 }
 
 fn splat(m: f32, n: i32) -> vec4<f32> {
-    let a_2 = (((vec2(2f) + vec2(m)) - vec2(4f)) / vec2(8f));
+    let a_2 = (((vec2(2.0f) + vec2(m)) - vec2(4.0f)) / vec2(8.0f));
     let b = (vec4(n) % vec4(2i));
     return (a_2.xyxy + vec4<f32>(b));
 }
 
 fn splat_assignment() -> vec2<f32> {
-    var a: vec2<f32> = vec2(2f);
+    var a: vec2<f32> = vec2(2.0f);
 
     let _e3 = a;
-    a = (_e3 + vec2(1f));
+    a = (_e3 + vec2(1.0f));
     let _e7 = a;
-    a = (_e7 - vec2(3f));
+    a = (_e7 - vec2(3.0f));
     let _e11 = a;
-    a = (_e11 / vec2(4f));
+    a = (_e11 / vec2(4.0f));
     let _e15 = a;
     return _e15;
 }
@@ -131,78 +131,78 @@ fn arithmetic() {
     var prevent_const_eval: i32;
     var wgpu_7437_: i32;
 
-    let neg0_1 = -(1f);
+    let neg0_1 = -(1.0f);
     let neg1_1 = -(vec2(1i));
-    let neg2_ = -(vec2(1f));
+    let neg2_ = -(vec2(1.0f));
     let add0_ = (2i + 1i);
     let add1_ = (2u + 1u);
-    let add2_ = (2f + 1f);
+    let add2_ = (2.0f + 1.0f);
     let add3_ = (vec2(2i) + vec2(1i));
     let add4_ = (vec3(2u) + vec3(1u));
-    let add5_ = (vec4(2f) + vec4(1f));
+    let add5_ = (vec4(2.0f) + vec4(1.0f));
     let sub0_ = (2i - 1i);
     let sub1_ = (2u - 1u);
-    let sub2_ = (2f - 1f);
+    let sub2_ = (2.0f - 1.0f);
     let sub3_ = (vec2(2i) - vec2(1i));
     let sub4_ = (vec3(2u) - vec3(1u));
-    let sub5_ = (vec4(2f) - vec4(1f));
+    let sub5_ = (vec4(2.0f) - vec4(1.0f));
     let mul0_ = (2i * 1i);
     let mul1_ = (2u * 1u);
-    let mul2_ = (2f * 1f);
+    let mul2_ = (2.0f * 1.0f);
     let mul3_ = (vec2(2i) * vec2(1i));
     let mul4_ = (vec3(2u) * vec3(1u));
-    let mul5_ = (vec4(2f) * vec4(1f));
+    let mul5_ = (vec4(2.0f) * vec4(1.0f));
     let div0_ = (2i / 1i);
     let div1_ = (2u / 1u);
-    let div2_ = (2f / 1f);
+    let div2_ = (2.0f / 1.0f);
     let div3_ = (vec2(2i) / vec2(1i));
     let div4_ = (vec3(2u) / vec3(1u));
-    let div5_ = (vec4(2f) / vec4(1f));
+    let div5_ = (vec4(2.0f) / vec4(1.0f));
     let rem0_ = (2i % 1i);
     let rem1_ = (2u % 1u);
-    let rem2_ = (2f % 1f);
+    let rem2_ = (2.0f % 1.0f);
     let rem3_ = (vec2(2i) % vec2(1i));
     let rem4_ = (vec3(2u) % vec3(1u));
-    let rem5_ = (vec4(2f) % vec4(1f));
+    let rem5_ = (vec4(2.0f) % vec4(1.0f));
     {
         let add0_1 = (vec2(2i) + vec2(1i));
         let add1_1 = (vec2(2i) + vec2(1i));
         let add2_1 = (vec2(2u) + vec2(1u));
         let add3_1 = (vec2(2u) + vec2(1u));
-        let add4_1 = (vec2(2f) + vec2(1f));
-        let add5_1 = (vec2(2f) + vec2(1f));
+        let add4_1 = (vec2(2.0f) + vec2(1.0f));
+        let add5_1 = (vec2(2.0f) + vec2(1.0f));
         let sub0_1 = (vec2(2i) - vec2(1i));
         let sub1_1 = (vec2(2i) - vec2(1i));
         let sub2_1 = (vec2(2u) - vec2(1u));
         let sub3_1 = (vec2(2u) - vec2(1u));
-        let sub4_1 = (vec2(2f) - vec2(1f));
-        let sub5_1 = (vec2(2f) - vec2(1f));
+        let sub4_1 = (vec2(2.0f) - vec2(1.0f));
+        let sub5_1 = (vec2(2.0f) - vec2(1.0f));
         let mul0_1 = (vec2(2i) * 1i);
         let mul1_1 = (2i * vec2(1i));
         let mul2_1 = (vec2(2u) * 1u);
         let mul3_1 = (2u * vec2(1u));
-        let mul4_1 = (vec2(2f) * 1f);
-        let mul5_1 = (2f * vec2(1f));
+        let mul4_1 = (vec2(2.0f) * 1.0f);
+        let mul5_1 = (2.0f * vec2(1.0f));
         let div0_1 = (vec2(2i) / vec2(1i));
         let div1_1 = (vec2(2i) / vec2(1i));
         let div2_1 = (vec2(2u) / vec2(1u));
         let div3_1 = (vec2(2u) / vec2(1u));
-        let div4_1 = (vec2(2f) / vec2(1f));
-        let div5_1 = (vec2(2f) / vec2(1f));
+        let div4_1 = (vec2(2.0f) / vec2(1.0f));
+        let div5_1 = (vec2(2.0f) / vec2(1.0f));
         let rem0_1 = (vec2(2i) % vec2(1i));
         let rem1_1 = (vec2(2i) % vec2(1i));
         let rem2_1 = (vec2(2u) % vec2(1u));
         let rem3_1 = (vec2(2u) % vec2(1u));
-        let rem4_1 = (vec2(2f) % vec2(1f));
-        let rem5_1 = (vec2(2f) % vec2(1f));
+        let rem4_1 = (vec2(2.0f) % vec2(1.0f));
+        let rem5_1 = (vec2(2.0f) % vec2(1.0f));
     }
-    let add = mat3x3<f32>(vec3<f32>(0f, 0f, 0f), vec3<f32>(0f, 0f, 0f), vec3<f32>(0f, 0f, 0f));
-    let sub = mat3x3<f32>(vec3<f32>(0f, 0f, 0f), vec3<f32>(0f, 0f, 0f), vec3<f32>(0f, 0f, 0f));
-    let mul_scalar0_ = (mat3x3<f32>() * 1f);
-    let mul_scalar1_ = (2f * mat3x3<f32>());
-    let mul_vector0_ = (mat4x3<f32>() * vec4(1f));
-    let mul_vector1_ = (vec3(2f) * mat4x3<f32>());
-    let mul = mat3x3<f32>(vec3<f32>(0f, 0f, 0f), vec3<f32>(0f, 0f, 0f), vec3<f32>(0f, 0f, 0f));
+    let add = mat3x3<f32>(vec3<f32>(0.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 0.0f));
+    let sub = mat3x3<f32>(vec3<f32>(0.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 0.0f));
+    let mul_scalar0_ = (mat3x3<f32>() * 1.0f);
+    let mul_scalar1_ = (2.0f * mat3x3<f32>());
+    let mul_vector0_ = (mat4x3<f32>() * vec4(1.0f));
+    let mul_vector1_ = (vec3(2.0f) * mat4x3<f32>());
+    let mul = mat3x3<f32>(vec3<f32>(0.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 0.0f));
     let _e205 = prevent_const_eval;
     wgpu_7437_ = (_e205 + i32(-2147483648));
     return;
@@ -239,40 +239,40 @@ fn bit() {
 fn comparison() {
     let eq0_ = (2i == 1i);
     let eq1_ = (2u == 1u);
-    let eq2_ = (2f == 1f);
+    let eq2_ = (2.0f == 1.0f);
     let eq3_ = (vec2(2i) == vec2(1i));
     let eq4_ = (vec3(2u) == vec3(1u));
-    let eq5_ = (vec4(2f) == vec4(1f));
+    let eq5_ = (vec4(2.0f) == vec4(1.0f));
     let neq0_ = (2i != 1i);
     let neq1_ = (2u != 1u);
-    let neq2_ = (2f != 1f);
+    let neq2_ = (2.0f != 1.0f);
     let neq3_ = (vec2(2i) != vec2(1i));
     let neq4_ = (vec3(2u) != vec3(1u));
-    let neq5_ = (vec4(2f) != vec4(1f));
+    let neq5_ = (vec4(2.0f) != vec4(1.0f));
     let lt0_ = (2i < 1i);
     let lt1_ = (2u < 1u);
-    let lt2_ = (2f < 1f);
+    let lt2_ = (2.0f < 1.0f);
     let lt3_ = (vec2(2i) < vec2(1i));
     let lt4_ = (vec3(2u) < vec3(1u));
-    let lt5_ = (vec4(2f) < vec4(1f));
+    let lt5_ = (vec4(2.0f) < vec4(1.0f));
     let lte0_ = (2i <= 1i);
     let lte1_ = (2u <= 1u);
-    let lte2_ = (2f <= 1f);
+    let lte2_ = (2.0f <= 1.0f);
     let lte3_ = (vec2(2i) <= vec2(1i));
     let lte4_ = (vec3(2u) <= vec3(1u));
-    let lte5_ = (vec4(2f) <= vec4(1f));
+    let lte5_ = (vec4(2.0f) <= vec4(1.0f));
     let gt0_ = (2i > 1i);
     let gt1_ = (2u > 1u);
-    let gt2_ = (2f > 1f);
+    let gt2_ = (2.0f > 1.0f);
     let gt3_ = (vec2(2i) > vec2(1i));
     let gt4_ = (vec3(2u) > vec3(1u));
-    let gt5_ = (vec4(2f) > vec4(1f));
+    let gt5_ = (vec4(2.0f) > vec4(1.0f));
     let gte0_ = (2i >= 1i);
     let gte1_ = (2u >= 1u);
-    let gte2_ = (2f >= 1f);
+    let gte2_ = (2.0f >= 1.0f);
     let gte3_ = (vec2(2i) >= vec2(1i));
     let gte4_ = (vec3(2u) >= vec3(1u));
-    let gte5_ = (vec4(2f) >= vec4(1f));
+    let gte5_ = (vec4(2.0f) >= vec4(1.0f));
     return;
 }
 
@@ -323,14 +323,14 @@ fn negation_avoids_prefix_decrement() {
     let i5_ = -(-(-(-(1i))));
     let i6_ = -(-(-(-(-(1i)))));
     let i7_ = -(-(-(-(-(1i)))));
-    let f0_ = -(1f);
-    let f1_ = -(-(1f));
-    let f2_ = -(-(1f));
-    let f3_ = -(-(1f));
-    let f4_ = -(-(-(1f)));
-    let f5_ = -(-(-(-(1f))));
-    let f6_ = -(-(-(-(-(1f)))));
-    let f7_ = -(-(-(-(-(1f)))));
+    let f0_ = -(1.0f);
+    let f1_ = -(-(1.0f));
+    let f2_ = -(-(1.0f));
+    let f3_ = -(-(1.0f));
+    let f4_ = -(-(-(1.0f)));
+    let f5_ = -(-(-(-(1.0f))));
+    let f6_ = -(-(-(-(-(1.0f)))));
+    let f7_ = -(-(-(-(-(1.0f)))));
     return;
 }
 
@@ -339,7 +339,7 @@ fn main(@builtin(workgroup_id) id: vec3<u32>) {
     let _e1 = builtins();
     let _e6 = splat(f32(id.x), i32(id.y));
     let _e7 = splat_assignment();
-    let _e12 = bool_cast(vec3<f32>(1f, 1f, 1f));
+    let _e12 = bool_cast(vec3<f32>(1.0f, 1.0f, 1.0f));
     logical();
     arithmetic();
     bit();

@@ -134,7 +134,7 @@ fn texture_sample() -> @location(0) vec4<f32> {
     let _e35 = textureSampleLevel(image_2d, sampler_reg, _e1, 2.3f, vec2<i32>(3i, 1i));
     a = (_e32 + _e35);
     let _e37 = a;
-    let _e41 = textureSampleBias(image_2d, sampler_reg, _e1, 2f, vec2<i32>(3i, 1i));
+    let _e41 = textureSampleBias(image_2d, sampler_reg, _e1, 2.0f, vec2<i32>(3i, 1i));
     a = (_e37 + _e41);
     let _e43 = a;
     let _e46 = textureSampleBaseClampToEdge(image_2d, sampler_reg, _e1);
@@ -152,7 +152,7 @@ fn texture_sample() -> @location(0) vec4<f32> {
     let _e70 = textureSampleLevel(image_2d_array, sampler_reg, _e1, 0u, 2.3f, vec2<i32>(3i, 1i));
     a = (_e66 + _e70);
     let _e72 = a;
-    let _e77 = textureSampleBias(image_2d_array, sampler_reg, _e1, 0u, 2f, vec2<i32>(3i, 1i));
+    let _e77 = textureSampleBias(image_2d_array, sampler_reg, _e1, 0u, 2.0f, vec2<i32>(3i, 1i));
     a = (_e72 + _e77);
     let _e79 = a;
     let _e83 = textureSample(image_2d_array, sampler_reg, _e1, 0i);
@@ -167,7 +167,7 @@ fn texture_sample() -> @location(0) vec4<f32> {
     let _e101 = textureSampleLevel(image_2d_array, sampler_reg, _e1, 0i, 2.3f, vec2<i32>(3i, 1i));
     a = (_e97 + _e101);
     let _e103 = a;
-    let _e108 = textureSampleBias(image_2d_array, sampler_reg, _e1, 0i, 2f, vec2<i32>(3i, 1i));
+    let _e108 = textureSampleBias(image_2d_array, sampler_reg, _e1, 0i, 2.0f, vec2<i32>(3i, 1i));
     a = (_e103 + _e108);
     let _e110 = a;
     let _e114 = textureSample(image_cube_array, sampler_reg, _e3, 0u);
@@ -176,7 +176,7 @@ fn texture_sample() -> @location(0) vec4<f32> {
     let _e120 = textureSampleLevel(image_cube_array, sampler_reg, _e3, 0u, 2.3f);
     a = (_e116 + _e120);
     let _e122 = a;
-    let _e127 = textureSampleBias(image_cube_array, sampler_reg, _e3, 0u, 2f);
+    let _e127 = textureSampleBias(image_cube_array, sampler_reg, _e3, 0u, 2.0f);
     a = (_e122 + _e127);
     let _e129 = a;
     let _e133 = textureSample(image_cube_array, sampler_reg, _e3, 0i);
@@ -185,7 +185,7 @@ fn texture_sample() -> @location(0) vec4<f32> {
     let _e139 = textureSampleLevel(image_cube_array, sampler_reg, _e3, 0i, 2.3f);
     a = (_e135 + _e139);
     let _e141 = a;
-    let _e146 = textureSampleBias(image_cube_array, sampler_reg, _e3, 0i, 2f);
+    let _e146 = textureSampleBias(image_cube_array, sampler_reg, _e3, 0i, 2.0f);
     a = (_e141 + _e146);
     let _e148 = a;
     return _e148;

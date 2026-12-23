@@ -87,7 +87,7 @@ fn main_1() {
     let _e112 = a;
     let _e114 = i;
     ldexpOut = ldexp(_e112.x, _e114);
-    smoothStepScalar = f64(smoothstep(0f, 1f, 0.5f));
+    smoothStepScalar = f64(smoothstep(0.0f, 1.0f, 0.5f));
     smoothStepVector = smoothstep(vec4(0.0lf), vec4(1.0lf), vec4(0.5lf));
     smoothStepMixed = smoothstep(vec4(0.0lf), vec4(1.0lf), vec4(0.5lf));
     return;

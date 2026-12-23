@@ -9,7 +9,7 @@ fn f() {
     var v: mat2x2<f32>;
 
     let px = (&v[0]);
-    (*px) = vec2(10f);
+    (*px) = vec2(10.0f);
     return;
 }
 

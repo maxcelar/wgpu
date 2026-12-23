@@ -21,8 +21,8 @@ fn implicit_dims(v: vec3<f32>) {
 
 fn main_1() {
     exact(1i);
-    implicit(1f);
-    implicit_dims(vec3(1f));
+    implicit(1.0f);
+    implicit_dims(vec3(1.0f));
     return;
 }
 

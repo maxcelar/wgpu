@@ -53,11 +53,11 @@ fn main_1() {
     var a_9: u32;
     var b: vec2<u32>;
 
-    swizzleCaller(vec3(0f));
+    swizzleCaller(vec3(0.0f));
     outImplicitCastCallee((&a_9));
-    outImplicitCastCaller(1f);
+    outImplicitCastCaller(1.0f);
     swizzleImplicitCastCallee((&b));
-    swizzleImplicitCastCaller(vec3(0f));
+    swizzleImplicitCastCaller(vec3(0.0f));
     return;
 }
 

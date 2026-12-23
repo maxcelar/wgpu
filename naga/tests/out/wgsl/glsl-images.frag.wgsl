@@ -22,7 +22,7 @@ fn testImg1D(coord: i32) {
     let _e3 = textureDimensions(img1D);
     size = i32(_e3);
     let _e6 = coord_1;
-    textureStore(img1D, _e6, vec4(2f));
+    textureStore(img1D, _e6, vec4(2.0f));
     let _e9 = coord_1;
     let _e10 = textureLoad(img1D, _e9);
     c = _e10;
@@ -41,7 +41,7 @@ fn testImg2D(coord_2: vec2<i32>) {
     let _e8 = textureLoad(img2D, _e7);
     c_1 = _e8;
     let _e10 = coord_3;
-    textureStore(img2D, _e10, vec4(2f));
+    textureStore(img2D, _e10, vec4(2.0f));
     return;
 }
 
@@ -58,7 +58,7 @@ fn testImg2DArray(coord_4: vec3<i32>) {
     let _e14 = textureLoad(img2DArray, _e11.xy, _e11.z);
     c_2 = _e14;
     let _e16 = coord_5;
-    textureStore(img2DArray, _e16.xy, _e16.z, vec4(2f));
+    textureStore(img2DArray, _e16.xy, _e16.z, vec4(2.0f));
     return;
 }
 
@@ -74,7 +74,7 @@ fn testImg3D(coord_6: vec3<i32>) {
     let _e8 = textureLoad(img3D, _e7);
     c_3 = _e8;
     let _e10 = coord_7;
-    textureStore(img3D, _e10, vec4(2f));
+    textureStore(img3D, _e10, vec4(2.0f));
     return;
 }
 
@@ -100,7 +100,7 @@ fn testImgWriteOnly(coord_10: vec2<i32>) {
     let _e4 = textureDimensions(img2D);
     size_5 = vec2<f32>(vec2<i32>(_e4));
     let _e8 = coord_11;
-    textureStore(imgWriteOnly, _e8, vec4(2f));
+    textureStore(imgWriteOnly, _e8, vec4(2.0f));
     return;
 }
 

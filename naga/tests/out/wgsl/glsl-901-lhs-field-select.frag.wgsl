@@ -1,7 +1,7 @@
 fn main_1() {
-    var a: vec4<f32> = vec4(1f);
+    var a: vec4<f32> = vec4(1.0f);
 
-    a.x = 2f;
+    a.x = 2.0f;
     return;
 }
 

@@ -10,14 +10,14 @@ struct type_6 {
 
 @group(0) @binding(0) 
 var<storage, read_write> global: type_6;
-var<private> global_1: vec4<f32> = vec4<f32>(0f, 0f, 0f, 1f);
+var<private> global_1: vec4<f32> = vec4<f32>(0.0f, 0.0f, 0.0f, 1.0f);
 
 fn function_() {
     let _e7 = global.member.member;
     let _e8 = atomicAdd((&global.member.member_2), _e7);
     let _e9 = f32(_e8);
     let _e12 = global.member.member_1;
-    global_1 = vec4<f32>((_e9 * _e12.x), (_e9 * _e12.y), 0f, _e9);
+    global_1 = vec4<f32>((_e9 * _e12.x), (_e9 * _e12.y), 0.0f, _e9);
     return;
 }
 

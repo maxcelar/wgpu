@@ -157,7 +157,7 @@ fn btest(a_8: vec4<bool>, b_8: vec4<bool>) {
 }
 
 fn main_1() {
-    ftest(vec4(0f), vec4(0f));
+    ftest(vec4(0.0f), vec4(0.0f));
     dtest(vec4(0.0lf), vec4(0.0lf));
     itest(vec4(0i), vec4(0i));
     utest(vec4(0u), vec4(0u));

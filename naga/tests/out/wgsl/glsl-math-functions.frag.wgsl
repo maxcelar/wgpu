@@ -1,6 +1,6 @@
 fn main_1() {
-    var a: vec4<f32> = vec4(1f);
-    var b: vec4<f32> = vec4(2f);
+    var a: vec4<f32> = vec4(1.0f);
+    var b: vec4<f32> = vec4(2.0f);
     var m: mat4x4<f32>;
     var i: i32 = 5i;
     var ceilOut: vec4<f32>;
@@ -146,9 +146,9 @@ fn main_1() {
     rad = radians(_e173);
     let _e176 = a;
     deg = degrees(_e176.x);
-    smoothStepScalar = smoothstep(0f, 1f, 0.5f);
-    smoothStepVector = smoothstep(vec4(0f), vec4(1f), vec4(0.5f));
-    smoothStepMixed = smoothstep(vec4(0f), vec4(1f), vec4(0.5f));
+    smoothStepScalar = smoothstep(0.0f, 1.0f, 0.5f);
+    smoothStepVector = smoothstep(vec4(0.0f), vec4(1.0f), vec4(0.5f));
+    smoothStepMixed = smoothstep(vec4(0.0f), vec4(1.0f), vec4(0.5f));
     return;
 }
 

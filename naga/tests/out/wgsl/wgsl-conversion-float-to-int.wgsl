@@ -2,8 +2,8 @@ enable f16;
 
 const MIN_F16_: f16 = -65504h;
 const MAX_F16_: f16 = 65504h;
-const MIN_F32_: f32 = -340282350000000000000000000000000000000f;
-const MAX_F32_: f32 = 340282350000000000000000000000000000000f;
+const MIN_F32_: f32 = -3.4028235e38f;
+const MAX_F32_: f32 = 3.4028235e38f;
 const MIN_F64_: f64 = -1.7976931348623157e308lf;
 const MAX_F64_: f64 = 1.7976931348623157e308lf;
 
@@ -143,10 +143,10 @@ fn main() {
     let _e3 = test_f16_to_u32_(1h);
     let _e5 = test_f16_to_i64_(1h);
     let _e7 = test_f16_to_u64_(1h);
-    let _e9 = test_f32_to_i32_(1f);
-    let _e11 = test_f32_to_u32_(1f);
-    let _e13 = test_f32_to_i64_(1f);
-    let _e15 = test_f32_to_u64_(1f);
+    let _e9 = test_f32_to_i32_(1.0f);
+    let _e11 = test_f32_to_u32_(1.0f);
+    let _e13 = test_f32_to_i64_(1.0f);
+    let _e15 = test_f32_to_u64_(1.0f);
     let _e17 = test_f64_to_i32_(1.0lf);
     let _e19 = test_f64_to_u32_(1.0lf);
     let _e21 = test_f64_to_i64_(1.0lf);
@@ -155,10 +155,10 @@ fn main() {
     let _e31 = test_f16_to_u32_vec(vec2<f16>(1h, 2h));
     let _e35 = test_f16_to_i64_vec(vec2<f16>(1h, 2h));
     let _e39 = test_f16_to_u64_vec(vec2<f16>(1h, 2h));
-    let _e43 = test_f32_to_i32_vec(vec2<f32>(1f, 2f));
-    let _e47 = test_f32_to_u32_vec(vec2<f32>(1f, 2f));
-    let _e51 = test_f32_to_i64_vec(vec2<f32>(1f, 2f));
-    let _e55 = test_f32_to_u64_vec(vec2<f32>(1f, 2f));
+    let _e43 = test_f32_to_i32_vec(vec2<f32>(1.0f, 2.0f));
+    let _e47 = test_f32_to_u32_vec(vec2<f32>(1.0f, 2.0f));
+    let _e51 = test_f32_to_i64_vec(vec2<f32>(1.0f, 2.0f));
+    let _e55 = test_f32_to_u64_vec(vec2<f32>(1.0f, 2.0f));
     let _e59 = test_f64_to_i32_vec(vec2<f64>(1.0lf, 2.0lf));
     let _e63 = test_f64_to_u32_vec(vec2<f64>(1.0lf, 2.0lf));
     let _e67 = test_f64_to_i64_vec(vec2<f64>(1.0lf, 2.0lf));

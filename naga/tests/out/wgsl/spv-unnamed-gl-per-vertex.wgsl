@@ -5,12 +5,12 @@ struct type_4 {
     member_3: array<f32, 1>,
 }
 
-var<private> global: type_4 = type_4(vec4<f32>(0f, 0f, 0f, 1f), 1f, array<f32, 1>(), array<f32, 1>());
+var<private> global: type_4 = type_4(vec4<f32>(0.0f, 0.0f, 0.0f, 1.0f), 1.0f, array<f32, 1>(), array<f32, 1>());
 var<private> global_1: i32;
 
 fn function_() {
     let _e9 = global_1;
-    global.member = vec4<f32>(select(1f, -4f, (_e9 == 0i)), select(-1f, 4f, (_e9 == 2i)), 0f, 1f);
+    global.member = vec4<f32>(select(1.0f, -4.0f, (_e9 == 0i)), select(-1.0f, 4.0f, (_e9 == 2i)), 0.0f, 1.0f);
     return;
 }
 

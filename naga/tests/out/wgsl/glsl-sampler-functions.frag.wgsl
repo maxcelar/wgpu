@@ -5,7 +5,7 @@ var sampShadow: sampler_comparison;
 
 fn CalcShadowPCF1_(T_P_t_TextureDepth: texture_depth_2d, S_P_t_TextureDepth: sampler_comparison, t_ProjCoord: vec3<f32>) -> f32 {
     var t_ProjCoord_1: vec3<f32>;
-    var t_Res: f32 = 0f;
+    var t_Res: f32 = 0.0f;
 
     t_ProjCoord_1 = t_ProjCoord;
     let _e6 = t_Res;
@@ -32,8 +32,8 @@ fn CalcShadowPCF(T_P_t_TextureDepth_1: texture_depth_2d, S_P_t_TextureDepth_1: s
 }
 
 fn main_1() {
-    let _e4 = CalcShadowPCF1_(tex2D, sampShadow, vec3(0f));
-    let _e8 = CalcShadowPCF(tex2D, sampShadow, vec3(0f), 1f);
+    let _e4 = CalcShadowPCF1_(tex2D, sampShadow, vec3(0.0f));
+    let _e8 = CalcShadowPCF(tex2D, sampShadow, vec3(0.0f), 1.0f);
     return;
 }
 

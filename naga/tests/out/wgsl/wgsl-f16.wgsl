@@ -68,8 +68,8 @@ fn f16_function(x: f16) -> f16 {
     output.val_i32_ = -65504i;
     output.val_u32_ = 65504u;
     output.val_u32_ = 0u;
-    output.val_f32_ = 65504f;
-    output.val_f32_ = -65504f;
+    output.val_f32_ = 65504.0f;
+    output.val_f32_ = -65504.0f;
     let _e51 = input_uniform.val_f16_;
     let _e54 = input_storage.val_f16_;
     output.val_f16_ = (_e51 + _e54);

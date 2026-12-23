@@ -19,7 +19,7 @@ fn collatz_iterations(n: u32) -> u32 {
         {
             let _e8 = n_1;
             let _e9 = f32(_e8);
-            if ((_e9 - (floor((_e9 / 2f)) * 2f)) == 0f) {
+            if ((_e9 - (floor((_e9 / 2.0f)) * 2.0f)) == 0.0f) {
                 {
                     let _e17 = n_1;
                     n_1 = (_e17 / 2u);

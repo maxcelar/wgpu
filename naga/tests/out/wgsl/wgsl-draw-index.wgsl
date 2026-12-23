@@ -6,5 +6,5 @@ struct Input {
 
 @vertex 
 fn vertex(input: Input) -> @builtin(position) vec4<f32> {
-    return vec4<f32>(f32(input.draw_index), 1f, 1f, 1f);
+    return vec4<f32>(f32(input.draw_index), 1.0f, 1.0f, 1.0f);
 }

@@ -23,8 +23,8 @@ var<incoming_ray_payload> incoming_hit_num: HitCounters;
 fn ray_gen_main(@builtin(ray_invocation_id) id: vec3<u32>, @builtin(num_ray_invocations) num_invocations: vec3<u32>) {
     hit_num = HitCounters();
     let shift = (vec3<f32>(id) / vec3<f32>(num_invocations));
-    let ray_shift = ((vec3<f32>(shift.x, 0f, shift.y) * 2f) - vec3(1f));
-    traceRay(acc_struct, RayDesc(0u, 255u, 0.01f, 100f, vec3(0f), (vec3<f32>(0f, 1f, 0f) + ray_shift)), (&hit_num));
+    let ray_shift = ((vec3<f32>(shift.x, 0.0f, shift.y) * 2.0f) - vec3(1.0f));
+    traceRay(acc_struct, RayDesc(0u, 255u, 0.01f, 100.0f, vec3(0.0f), (vec3<f32>(0.0f, 1.0f, 0.0f) + ray_shift)), (&hit_num));
     return;
 }
 

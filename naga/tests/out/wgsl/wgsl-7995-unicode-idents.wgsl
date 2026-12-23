@@ -3,7 +3,7 @@ var<storage> asdf: f32;
 
 fn compute() -> f32 {
     let _e1 = asdf;
-    let u03b8_2_ = (_e1 + 9001f);
+    let u03b8_2_ = (_e1 + 9001.0f);
     return u03b8_2_;
 }
 

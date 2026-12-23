@@ -44,36 +44,36 @@ fn func_f_i(a_10: f32, b: i32) {
 
 @compute @workgroup_size(1, 1, 1) 
 fn main() {
-    func_f(0f);
-    func_f(0f);
+    func_f(0.0f);
+    func_f(0.0f);
     func_i(0i);
     func_u(0u);
-    func_f(0f);
-    func_f(0f);
+    func_f(0.0f);
+    func_f(0.0f);
     func_i(0i);
     func_u(0u);
-    func_vf(vec2(0f));
-    func_vf(vec2(0f));
+    func_vf(vec2(0.0f));
+    func_vf(vec2(0.0f));
     func_vi(vec2(0i));
     func_vu(vec2(0u));
-    func_vf(vec2(0f));
-    func_vf(vec2(0f));
+    func_vf(vec2(0.0f));
+    func_vf(vec2(0.0f));
     func_vi(vec2(0i));
     func_vu(vec2(0u));
-    func_mf(mat2x2<f32>(vec2(0f), vec2(0f)));
-    func_mf(mat2x2<f32>(vec2(0f), vec2(0f)));
-    func_mf(mat2x2<f32>(vec2(0f), vec2(0f)));
-    func_af(array<f32, 2>(0f, 0f));
-    func_af(array<f32, 2>(0f, 0f));
+    func_mf(mat2x2<f32>(vec2(0.0f), vec2(0.0f)));
+    func_mf(mat2x2<f32>(vec2(0.0f), vec2(0.0f)));
+    func_mf(mat2x2<f32>(vec2(0.0f), vec2(0.0f)));
+    func_af(array<f32, 2>(0.0f, 0.0f));
+    func_af(array<f32, 2>(0.0f, 0.0f));
     func_ai(array<i32, 2>(0i, 0i));
     func_au(array<u32, 2>(0u, 0u));
-    func_af(array<f32, 2>(0f, 0f));
-    func_af(array<f32, 2>(0f, 0f));
+    func_af(array<f32, 2>(0.0f, 0.0f));
+    func_af(array<f32, 2>(0.0f, 0.0f));
     func_ai(array<i32, 2>(0i, 0i));
     func_au(array<u32, 2>(0u, 0u));
-    func_f_i(0f, 0i);
-    func_f_i(0f, 0i);
-    func_f_i(0f, 0i);
-    func_f_i(0f, 0i);
+    func_f_i(0.0f, 0i);
+    func_f_i(0.0f, 0i);
+    func_f_i(0.0f, 0i);
+    func_f_i(0.0f, 0i);
     return;
 }

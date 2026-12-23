@@ -29,13 +29,13 @@ fn testBinOpVecFloat(a: vec4<f32>, b: f32) {
     a_1 = a;
     b_1 = b;
     let _e5 = a_1;
-    v = (_e5 * 2f);
+    v = (_e5 * 2.0f);
     let _e8 = a_1;
-    v = (_e8 / vec4(2f));
+    v = (_e8 / vec4(2.0f));
     let _e12 = a_1;
-    v = (_e12 + vec4(2f));
+    v = (_e12 + vec4(2.0f));
     let _e16 = a_1;
-    v = (_e16 - vec4(2f));
+    v = (_e16 - vec4(2.0f));
     return;
 }
 
@@ -266,14 +266,14 @@ fn testUnaryOpMat(a_16: mat3x3<f32>) {
 
     a_17 = a_16;
     let _e3 = a_17;
-    v_8 = (-1f * _e3);
+    v_8 = (-1.0f * _e3);
     let _e6 = a_17;
-    let _e8 = vec3(1f);
+    let _e8 = vec3(1.0f);
     let _e10 = (_e6 - mat3x3<f32>(_e8, _e8, _e8));
     a_17 = _e10;
     v_8 = _e10;
     let _e11 = a_17;
-    let _e13 = vec3(1f);
+    let _e13 = vec3(1.0f);
     a_17 = (_e11 - mat3x3<f32>(_e13, _e13, _e13));
     v_8 = _e11;
     return;
@@ -286,13 +286,13 @@ fn testStructConstructor() {
 }
 
 fn testNonScalarToScalarConstructor() {
-    var f: f32 = 1f;
+    var f: f32 = 1.0f;
 
     return;
 }
 
 fn testArrayConstructor() {
-    var tree_1: array<f32, 1> = array<f32, 1>(0f);
+    var tree_1: array<f32, 1> = array<f32, 1>(0.0f);
 
     return;
 }
@@ -411,14 +411,14 @@ fn testSwizzleWrites(a_27: vec3<f32>) {
     var a_28: vec3<f32>;
 
     a_28 = a_27;
-    a_28.z = 3f;
-    a_28.x = 4f;
+    a_28.z = 3.0f;
+    a_28.x = 4.0f;
     let _e6 = a_28;
-    let _e9 = (_e6.xy * 5f);
+    let _e9 = (_e6.xy * 5.0f);
     a_28.x = _e9.x;
     a_28.y = _e9.y;
     let _e14 = a_28;
-    let _e18 = (_e14.zy + vec2(1f));
+    let _e18 = (_e14.zy + vec2(1.0f));
     a_28.z = _e18.x;
     a_28.y = _e18.y;
     return;
@@ -427,15 +427,15 @@ fn testSwizzleWrites(a_27: vec3<f32>) {
 fn main_1() {
     var local_6: f32;
 
-    testBinOpVecFloat(vec4(0f), 1f);
-    testBinOpFloatVec(vec4(0f), 1f);
+    testBinOpVecFloat(vec4(0.0f), 1.0f);
+    testBinOpFloatVec(vec4(0.0f), 1.0f);
     testBinOpIVecInt(vec4(0i), 1i);
     testBinOpIntIVec(1i, vec4(0i));
     testBinOpUVecUint(vec4(0u), 1u);
     testBinOpUintUVec(1u, vec4(0u));
-    testBinOpMatMat(mat3x3<f32>(vec3<f32>(0f, 0f, 0f), vec3<f32>(0f, 0f, 0f), vec3<f32>(0f, 0f, 0f)), mat3x3<f32>(vec3<f32>(1f, 0f, 0f), vec3<f32>(0f, 1f, 0f), vec3<f32>(0f, 0f, 1f)));
-    testBinOpMatFloat(1f, mat3x3<f32>(vec3<f32>(1f, 0f, 0f), vec3<f32>(0f, 1f, 0f), vec3<f32>(0f, 0f, 1f)));
-    testUnaryOpMat(mat3x3<f32>(vec3<f32>(1f, 0f, 0f), vec3<f32>(0f, 1f, 0f), vec3<f32>(0f, 0f, 1f)));
+    testBinOpMatMat(mat3x3<f32>(vec3<f32>(0.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 0.0f)), mat3x3<f32>(vec3<f32>(1.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 1.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 1.0f)));
+    testBinOpMatFloat(1.0f, mat3x3<f32>(vec3<f32>(1.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 1.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 1.0f)));
+    testUnaryOpMat(mat3x3<f32>(vec3<f32>(1.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 1.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 1.0f)));
     testStructConstructor();
     testNonScalarToScalarConstructor();
     testArrayConstructor();
@@ -447,15 +447,15 @@ fn main_1() {
     let _e47 = local_6;
     global = _e47;
     ternary(false);
-    testMatrixMultiplication(mat4x3<f32>(vec3<f32>(0f, 0f, 0f), vec3<f32>(0f, 0f, 0f), vec3<f32>(0f, 0f, 0f), vec3<f32>(0f, 0f, 0f)), mat4x4<f32>(vec4<f32>(1f, 0f, 0f, 0f), vec4<f32>(0f, 1f, 0f, 0f), vec4<f32>(0f, 0f, 1f, 0f), vec4<f32>(0f, 0f, 0f, 1f)));
+    testMatrixMultiplication(mat4x3<f32>(vec3<f32>(0.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 0.0f), vec3<f32>(0.0f, 0.0f, 0.0f)), mat4x4<f32>(vec4<f32>(1.0f, 0.0f, 0.0f, 0.0f), vec4<f32>(0.0f, 1.0f, 0.0f, 0.0f), vec4<f32>(0.0f, 0.0f, 1.0f, 0.0f), vec4<f32>(0.0f, 0.0f, 0.0f, 1.0f)));
     testLength();
-    testConstantLength(array<f32, 4>(0f, 1f, 2f, 3f));
+    testConstantLength(array<f32, 4>(0.0f, 1.0f, 2.0f, 3.0f));
     indexConstantNonConstantIndex(1i);
-    testSwizzleWrites(vec3(0f));
-    o_color.x = 1f;
-    o_color.y = 1f;
-    o_color.z = 1f;
-    o_color.w = 1f;
+    testSwizzleWrites(vec3(0.0f));
+    o_color.x = 1.0f;
+    o_color.y = 1.0f;
+    o_color.z = 1.0f;
+    o_color.w = 1.0f;
     return;
 }
 
