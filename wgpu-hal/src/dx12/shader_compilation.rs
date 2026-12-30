@@ -1,4 +1,4 @@
-use alloc::{string::String, vec::Vec};
+use alloc::{string::String, sync::Arc, vec::Vec};
 use core::ffi::CStr;
 use std::path::PathBuf;
 
@@ -20,19 +20,18 @@ pub(super) struct CompilerFxc {
     fxc: FxcLib,
 }
 
+// Neither DXC variant keeps an `IDxcCompiler3`: devices share this container between threads, and objects made by
+// `DxcCreateInstance` are not thread-safe. `compile_dxc` makes one for each compile.
 pub(super) struct CompilerDynamicDxc {
     max_shader_model: wgt::DxcShaderModel,
-    compiler: Dxc::IDxcCompiler3,
     /// `WGPU_DXIL_CACHE_DIR`'s cache of this compiler's output, if it is set.
     cache: Option<super::dxil_cache::DxilCache>,
-    // Has to be held onto for the lifetime of the device otherwise shaders will fail to compile.
-    // Only needed when using dynamic linking.
-    _dxc: DxcLib,
+    /// Every compile creates its compiler from this library.
+    dxc: DxcLib,
 }
 
 pub(super) struct CompilerStaticDxc {
     max_shader_model: wgt::DxcShaderModel,
-    compiler: Dxc::IDxcCompiler3,
 }
 
 #[derive(Debug, Error)]
@@ -87,9 +86,8 @@ impl CompilerContainer {
 
         Ok(Self::DynamicDxc(CompilerDynamicDxc {
             max_shader_model: wgt::DxcShaderModel::from_dxc_version(major, minor),
-            compiler,
             cache,
-            _dxc: dxc,
+            dxc,
         }))
     }
 
@@ -97,20 +95,12 @@ impl CompilerContainer {
     pub(super) fn new_static_dxc() -> Result<CompilerContainer, crate::DeviceError> {
         #[cfg(static_dxc)]
         {
-            unsafe {
-                let compiler = dxc_create_instance::<Dxc::IDxcCompiler3>(|clsid, iid, ppv| {
-                    windows_core::HRESULT(mach_dxcompiler_rs::DxcCreateInstance(
-                        clsid.cast(),
-                        iid.cast(),
-                        ppv,
-                    ))
-                })?;
+            // Fail here rather than at the first shader.
+            create_static_compiler()?;
 
-                Ok(CompilerContainer::StaticDxc(CompilerStaticDxc {
-                    max_shader_model: wgt::DxcShaderModel::V6_7,
-                    compiler,
-                }))
-            }
+            Ok(CompilerContainer::StaticDxc(CompilerStaticDxc {
+                max_shader_model: wgt::DxcShaderModel::V6_7,
+            }))
         }
         #[cfg(not(static_dxc))]
         {
@@ -149,29 +139,32 @@ impl CompilerContainer {
                 full_stage,
                 fxc,
             ),
-            CompilerContainer::DynamicDxc(CompilerDynamicDxc {
-                compiler, cache, ..
-            }) => compile_dxc(
+            CompilerContainer::DynamicDxc(CompilerDynamicDxc { dxc, cache, .. }) => compile_dxc(
                 device,
                 source,
                 source_name,
                 raw_ep,
                 stage_bit,
                 full_stage,
-                compiler,
+                || dxc.create_instance(),
                 cache.as_ref(),
             ),
             // The statically linked DXC is not cached: its identity is the binary's, which the cache cannot see.
-            CompilerContainer::StaticDxc(CompilerStaticDxc { compiler, .. }) => compile_dxc(
+            #[cfg(static_dxc)]
+            CompilerContainer::StaticDxc(..) => compile_dxc(
                 device,
                 source,
                 source_name,
                 raw_ep,
                 stage_bit,
                 full_stage,
-                compiler,
+                create_static_compiler,
                 None,
             ),
+            #[cfg(not(static_dxc))]
+            CompilerContainer::StaticDxc(..) => {
+                unreachable!("`new_static_dxc` panics without the static-dxc feature")
+            }
         }
     }
 }
@@ -366,6 +359,19 @@ unsafe fn dxc_create_instance<T: DxcObj>(
     result__.ok_or(crate::DeviceError::Unexpected)
 }
 
+#[cfg(static_dxc)]
+fn create_static_compiler() -> Result<Dxc::IDxcCompiler3, crate::DeviceError> {
+    unsafe {
+        dxc_create_instance(|clsid, iid, ppv| {
+            windows_core::HRESULT(mach_dxcompiler_rs::DxcCreateInstance(
+                clsid.cast(),
+                iid.cast(),
+                ppv,
+            ))
+        })
+    }
+}
+
 /// Owned PCWSTR
 #[allow(clippy::upper_case_acronyms)]
 struct OPCWSTR {
@@ -411,6 +417,14 @@ fn loaded_library_path(name: &str) -> Option<PathBuf> {
     (len > 0 && len < path.len()).then(|| PathBuf::from(String::from_utf16_lossy(&path[..len])))
 }
 
+/// Compile with a compiler of this call's own, made by `create_compiler`.
+///
+/// "The call to `DxcCreateInstance` is thread-safe, but objects created by `DxcCreateInstance` aren't thread-safe.
+/// Compiler objects should be created and then used on the same thread."
+/// <https://github.com/microsoft/DirectXShaderCompiler/wiki/Using-dxc.exe-and-dxcompiler.dll>
+///
+/// Not one per thread: a thread-local would be released when its thread ends, which can be after the library that
+/// implements it is unloaded. For the same reason the output is copied, and no DXC object leaves this function.
 #[allow(clippy::too_many_arguments)]
 fn compile_dxc(
     device: &crate::dx12::Device,
@@ -419,7 +433,7 @@ fn compile_dxc(
     raw_ep: &str,
     stage_bit: wgt::ShaderStages,
     full_stage: &str,
-    compiler: &Dxc::IDxcCompiler3,
+    create_compiler: impl FnOnce() -> Result<Dxc::IDxcCompiler3, crate::DeviceError>,
     cache: Option<&super::dxil_cache::DxilCache>,
 ) -> Result<crate::dx12::CompiledShader, crate::PipelineError> {
     profiling::scope!("compile_dxc");
@@ -493,6 +507,7 @@ fn compile_dxc(
         Encoding: Dxc::DXC_CP_UTF8.0,
     };
 
+    let compiler = create_compiler()?;
     let compile_res: Dxc::IDxcResult =
         unsafe { compiler.Compile(&buffer, Some(&compile_args), None) }
             .into_device_result("Compile")?;
@@ -515,14 +530,14 @@ fn compile_dxc(
 
     let blob = get_output::<Dxc::IDxcBlob>(&compile_res, Dxc::DXC_OUT_OBJECT)?;
 
+    let dxil = unsafe {
+        core::slice::from_raw_parts(blob.GetBufferPointer().cast::<u8>(), blob.GetBufferSize())
+    };
     if let Some((cache, key)) = cache_key {
-        let dxil = unsafe {
-            core::slice::from_raw_parts(blob.GetBufferPointer().cast::<u8>(), blob.GetBufferSize())
-        };
         cache.store(key, dxil);
     }
 
-    Ok(crate::dx12::CompiledShader::Dxc(blob))
+    Ok(crate::dx12::CompiledShader::Dxc(Arc::from(dxil)))
 }
 
 /// Prepare a shader module label for use as DXC's input file name.

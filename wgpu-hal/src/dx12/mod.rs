@@ -1348,7 +1348,8 @@ pub(super) struct ShaderCacheValue {
 
 #[derive(Clone)]
 pub(super) enum CompiledShader {
-    Dxc(Direct3D::Dxc::IDxcBlob),
+    /// A copy, not DXC's blob: the shader cache can outlive the library the blob belongs to.
+    Dxc(Arc<[u8]>),
     Fxc(Direct3D::ID3DBlob),
     Precompiled(Vec<u8>),
 }
@@ -1357,8 +1358,8 @@ impl CompiledShader {
     fn create_native_shader(&self) -> Direct3D12::D3D12_SHADER_BYTECODE {
         match self {
             CompiledShader::Dxc(shader) => Direct3D12::D3D12_SHADER_BYTECODE {
-                pShaderBytecode: unsafe { shader.GetBufferPointer() },
-                BytecodeLength: unsafe { shader.GetBufferSize() },
+                pShaderBytecode: shader.as_ptr().cast(),
+                BytecodeLength: shader.len(),
             },
             CompiledShader::Fxc(shader) => Direct3D12::D3D12_SHADER_BYTECODE {
                 pShaderBytecode: unsafe { shader.GetBufferPointer() },
